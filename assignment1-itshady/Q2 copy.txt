@@ -1,0 +1,23 @@
+\* Note: Epsilon was set to 1 for solving *\
+Maximize
+    obj: 1
+
+Subject To
+    \* Constraints for S1. These points lie "above" the hyperplane (+ the margin). *\
+    constraint1a:  4 x + 5 y - b >= 1
+    constraint2a:  -3 x + 4 y - b >= 1
+    constraint3a:  -3 x - 1 y - b >= 1
+    constraint4a:  0 x + 2 y - b >= 1
+    constraint1a:  5 x + 3 y - b >= 1
+
+    \* Constraints for S2. These points lie "below" the hyperplane (- the margin). *\
+    constraint1b:  1 x + 0.5 y - b <= -1
+    constraint2b:  2 x + 0 y - b <= -1
+    constraint3b:  5 x + 2 y - b <= -1
+    constraint4b:  -2.5 x - 1 y - b <= -1
+
+Bounds
+    y free
+    x free
+    b free
+End

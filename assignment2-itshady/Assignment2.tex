@@ -1,0 +1,375 @@
+\documentclass[a4]{article}
+\usepackage{LJMU-API}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{fancyvrb}
+\usepackage{graphicx}
+\usepackage{colortbl}
+\usepackage{xcolor} 
+\input{LJMU-API-header}
+
+\definecolor{pastelred}{rgb}{1.0, 0.7, 0.7}
+
+% Change these to match your name!
+\myname{Hady Ibrahim}
+\macid{ibrahh14}
+\coursename{SE 3O03}
+\assignment{Assignment 2}
+\date{\today}
+
+%Place all your answers below the questions inside the \begin{document} and \end{document}.
+
+\begin{document}
+
+\begin{center}
+\section*{3O03 Assignment 2}
+\textbf{Due date:} November 6th, 2024, 11:59pm, via GitHub Classroom
+
+\textbf{Student Name}: \name
+
+\textbf{MacID:} \pid @mcmaster.ca
+
+\textbf{Date:} \today
+
+\end{center}
+
+
+Please read these instructions carefully:
+
+\begin{enumerate}
+\item To work on and submit this assignment, use GitHub Classroom by accepting the assignment repository
+here: \url{https://classroom.github.com/a/uzd1PQQq}. If you didn't in A1, you will have to select your
+MacID from the list to link it to your GitHub account. If you do not see it in the list of MacIDs, please 
+contact your TA Chris Schankula. Please ensure you select the correct MacID to receive credit for your
+assignment. Purposely selecting an incorrect MacID constitutes academic dishonesty.
+\item \textbf{Commit and push your work regularly}, as you work on your
+solutions. Ensure you commit both the Assignment2.tex and PDF versions of the files.
+\item Ensure you commit and push your final work to GitHub classroom before the deadline. We will 
+mark the newest push before the deadline.
+\item Some example \LaTeX~code is posted in the course Avenue page to help you when writing
+your solutions.
+\item \textbf{Explain and justify all your answers carefully} \textemdash~many of the marks you earn 
+will be for your explanations.
+\item If you use external sources, \textbf{be sure to cite all sources properly}. This includes citing any help
+you received from other students and including full chat transcripts, for 
+any AI-assisted help you received. Failing to do so constitutes academic dishonesty.
+\end{enumerate}
+
+\subsection*{Academic Integrity Statement}
+
+\textbf{Please read and then fill in the following academic integrity statement. By filling in your name, 
+you agree to the following academic integrity statement for this assignment:}
+
+I, Hady Ibrahim, declare that this is my own work. Where I have used sources external to the course,
+I have properly cited them; where received help from other people, I have 
+declared the nature of the help in each case; and where I have used an AI, I have attached a transcript 
+of the chat session.
+\pagebreak
+\subsection*{Questions}
+
+\question (\textbf{6p}) While solving an LO \textit{maximization} problem, we obtain the following
+tableau. The basic variables are $x_2$, $x_4$, and $x_6$.
+
+\[
+\begin{array}{c|cccccc|lc}
+-z & x_1 & \boldsymbol{x_2} & x_3 & \boldsymbol{x_4} & x_5 & \boldsymbol{x_6} & &  \\
+\hline
+1 & a & 0 & d & 0 & c & 0 & = & -13 \\
+0 & 6 & 0 & 4 & 1 & -6 & 0 & = & 3 \\
+0 & 4 & 1 & f & 0 & g & 0 & = & 10 \\
+0 & 0 & 0 & b & 0 & e & 1 & = & 4 \\
+\end{array}
+\]
+
+Give conditions on the following parameters $a$, $b$, $c$, $d$, $e$, $f$, and $g$ 
+required to make each of the following conditions (separately) true: 
+
+\qpart The current tableau is optimal. (\textbf{2p})
+
+% Your answer here
+\( a, d, c \leq 0 \)
+
+For the tableau to be optimal, all the obj row coefficients must be nonpositive.
+
+\qpart The current basic solution is feasible, but the objective value can be improved by 
+bringing $x_3$ into the basis and pivoting $x_2$ out. (\textbf{2p})
+
+% Your answer here
+
+Inequalities to get least positive ratio rule:
+\[
+\frac{10}{f} < \frac{3}{4} \implies \frac{40}{3} < f
+\]
+\[
+\frac{10}{f} < \frac{4}{b} \implies \frac{5}{2}b < f
+\]
+
+Conditions:
+\begin{itemize}
+    \item \( d > 0 \)
+    \item \( \max\left(\frac{40}{3}, \frac{5}{2}b\right) < f \)
+\end{itemize}
+
+b must be positive so that we can enter $x_3$ into the basis, and we need $0 < \frac{10}{f} < \frac{3}{4}$ and $0 < \frac{10}{f} < \frac{4}{b}$ to exit $x_2$ from the basis by the least positive ratio rule.
+
+\qpart The problem is unbounded. (\textbf{2p})
+
+% Your answer here
+\begin{itemize}
+    \item \( c > 0 \)
+    \item \( g \leq 0 \)
+    \item \( e \leq 0 \)
+\end{itemize}
+
+To have an unbounded problem, you must find a column where in the objective row, the value is positive, but all other values in the column are nonpositive, meaning nothing is constraining the increase of that variable (hence unbounded problem).
+
+\pagebreak
+\question (\textbf{10p}) Consider the following LO problem:
+
+\begin{equation*}
+\begin{aligned}
+% Split keeps things aligned within that "group"
+\begin{split}
+&\text{max } z = 3x_1 + 4x_2 + 2 x_3\\
+&\text{subject to}
+\end{split}\\
+\begin{split}
+- x_1 + 2 x_2 + x_3 \leq 40\\
+x_1 + 3 x_2 + 2 x_3 \leq 80\\
+-2x_1 + 3x_2 + 2 x_3 \geq 40\\
+x_1 + x_3 \geq 20\\
+x_1, x_2, x_3 \geq 0
+\end{split}
+\end{aligned}
+\end{equation*}
+
+\qpart Convert the problem into standard form. (\textbf{2p})
+
+% Place LO solution here.
+\begin{equation*}
+\begin{aligned}
+% Split keeps things aligned within that "group"
+\begin{split}
+&\text{max } z = 3x_1 + 4x_2 + 2 x_3\\
+&\text{subject to}
+\end{split}\\
+\begin{split}
+- x_1 + 2 x_2 + x_3 + s_1 = 40\\
+x_1 + 3 x_2 + 2 x_3 + s_2 = 80\\
+-2x_1 + 3x_2 + 2 x_3 - s_3 = 40\\
+x_1 + x_3 - s_4 = 20\\
+x_1, x_2, x_3, s_1, s_2, s_3, s_4 \geq 0
+\end{split}
+\end{aligned}
+\end{equation*}
+
+\qpart Formulate the \textit{Phase One} problem from the linear program you formulated in (a). (\textbf{2p})
+
+% Place solution here.
+\begin{equation*}
+\begin{aligned}
+% Split keeps things aligned within that "group"
+\begin{split}
+&\text{max } v = -v_1 -v_2 -v_3\\
+&\text{subject to}
+\end{split}\\
+\begin{split}
+- x_1 + 2 x_2 + x_3 + s_1 + v_1 = 40\\
+x_1 + 3 x_2 + 2 x_3 + s_2 + v_2 = 80\\
+-2x_1 + 3x_2 + 2 x_3 - s_3 + v_3 = 40\\
+x_1 + x_3 - s_4 + v_4 = 20\\
+x_1, x_2, x_3, s_1, s_2, s_3, s_4, v_1, v_2, v_3, v_4 \geq 0
+\end{split}
+\end{aligned}
+\end{equation*}
+
+\qpart Solve the \textit{Phase One} problem using tableaus. For each iteration, show the full tableau 
+and indicate the entering and exiting variables. (\textbf{3p})
+
+\newcommand\figureWidth{500px}
+
+% Place solution here, you can use the tableau format from above.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width = \figureWidth]{q2c1.png}
+    \caption{Phase I Simplex Algorithm: Initial tableau.}\label{Fig:Q2c1}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width = \figureWidth]{q2c2.png}
+    \caption{First tableau.}\label{Fig:Q2c2}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width = \figureWidth]{q2c3.png}
+    \caption{Second tableau.}\label{Fig:Q2c3}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width = \figureWidth]{q2c4.png}
+    \caption{Third tableau.}\label{Fig:Q2c4}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width = \figureWidth]{q2c5.png}
+    \caption{Fourth tableau.}\label{Fig:Q2c5}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width = \figureWidth]{q2c6.png}
+    \caption{Fifth tableau.}\label{Fig:Q2c6}
+\end{figure}
+
+\pagebreak
+
+Therefore, the initial feasible point is ($x_1$, $x_2$, $x_3$, $s_1$, $s_2$, $s_3$, $s_4$) = (13.33, 17.78, 6.67, 11.11, 0, 0, 0).
+
+\qpart Does the original problem have a solution? Justify your answer. If so, solve the \textit{Phase 
+Two} problem using the Simplex method. For each iteration, show the full tableau and indicate the
+entering and exiting variables. (\textbf{3p})
+
+It does have a solution, since in Phase I we found $v_i$ = 0 for all $i$.
+
+% Place solution here, you can use the tableau format from above.
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width = \figureWidth]{q2d1.png}
+    \caption{Phase II Simplex Algorithm: Initial tableau.}\label{Fig:Q2d1}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width = \figureWidth]{q2d2.png}
+    \caption{First tableau.}\label{Fig:Q2d2}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width = \figureWidth]{q2d3.png}
+    \caption{Second tableau.}\label{Fig:Q2d3}
+\end{figure}
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width = \figureWidth]{q2d4.png}
+    \caption{Third tableau.}\label{Fig:Q2d4}
+\end{figure}
+
+Top row is all non-positive, therefore we have an optimal value. Optimal point is ($x_1$, $x_2$, $x_3$) = (13.33, 17.78, 6.67), with ($s_1$, $s_2$, $s_3$, $s_4$) = (11.11, 0, 0, 0), for an optimal value $z_opt$ = 124.44.
+
+\pagebreak
+\question (\textbf{7p}) Consider the following knapsack problem:
+
+\begin{equation*}
+\begin{aligned}
+% Split keeps things aligned within that "group"
+\begin{split}
+&\text{max } z = 8x_1 + 3x_2 + 9x_3 + 10x_4\\
+&\text{subject to}
+\end{split}\\
+\begin{split}
+6x_1 + 3x_2 + 6x_3 + 5x_4 \leq 13\\
+\end{split}
+\end{aligned}
+\end{equation*}
+
+\qpart Solve the problem for $x_i \in \{ 0,1 \}$ using a dynamic programming approach. 
+Show the equation you used and show how you solved the problem in a table using 
+the dynamic programming approach. (\textbf{3p})
+
+% Your answer here
+
+Let \( V \) be the table representing the value in the knapsack given a certain capacity, and set of objects. \\
+Let \( W = 13 \) be the knapsacks max capacity. \\
+Let \( n = 4 \) be the number of different objects. \\
+Let \( w_j \) be the weight of item j. \\
+Let \( v_j \) be the value of item j. \\
+
+Then the equation used to solve the problem will be
+\[
+V[0, w] = 0 \text{ for } 0 \leq w \leq W \text{ (empty knapsack)}
+\]
+\[
+V[j, 0] = 0 \text{ for } 0 \leq j \leq n \text{ (knapsack has no capacity)}
+\]
+\[
+V[j, w] = \max\{ V[j-1, w], v_j + V[j-1, w - w_j] \}
+\]
+\[
+0 \leq j \leq n, j \in \mathbb{Z},0 \leq w \leq W, w \in \mathbb{Z}
+\]
+
+\begin{center}
+\begin{tabular}{|c|cc|*{14}{c}|}
+\hline
+$j$ & $w_j$ & $v_j$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 \\
+\hline
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+1 & 6 & 8 & 0 & 0 & 0 & 0 & 0 & 0 & 8 & 8 & 8 & 8 & 8 & 8 & 8 & 8 \\
+2 & 3 & 3 & 0 & 0 & 0 & 3 & 3 & 3 & 8 & 8 & 8 & 11 & 11 & 11 & 11 & 11 \\
+3 & 6 & 9 & 0 & 0 & 0 & 3 & 3 & 3 & 9 & 9 & 9 & 12 & 12 & 12 & 17 & 17 \\
+4 & 5 & 10 & 0 & 0 & 0 & 3 & 3 & 10 & 10 & 10 & 13 & 13 & 13 & 19 & 19 & \cellcolor{pastelred}19 \\
+\hline
+\end{tabular}
+\end{center}
+
+We can see by looking at the highlighted cell that the maximum value the knapsack can hold is 19.
+
+
+\qpart Solve the problem for $x_i \in Z_+$ (non-negative integers: 0, 1, 2, 3, $\ldots$) 
+using a dynamic programming approach.
+Show the equation you used and show how you solved the problem in a table using 
+the dynamic programming approach. (\textbf{3p})
+
+% Your answer here
+
+Let \( V \) be the table representing the value in the knapsack given a certain capacity, and set of objects. \\
+Let \( W = 13 \) be the knapsacks max capacity. \\
+Let \( n = 4 \) be the number of different objects. \\
+Let \( w_j \) be the weight of item j. \\
+Let \( v_j \) be the value of item j. \\
+
+Then the equation used to solve the problem will be
+\[
+V[0, w] = 0 \text{ for } 0 \leq w \leq W \text{ (empty knapsack)}
+\]
+\[
+V[j, 0] = 0 \text{ for } 0 \leq j \leq n \text{ (knapsack has no capacity)}
+\]
+\[
+V[j, w] = \max\{ V[j-1, w - kw_j] + kv_j \}
+\]
+\[
+0 \leq kw_i \leq w, k \in \mathbb{Z}
+\]
+
+\begin{center}
+\begin{tabular}{|c|cc|*{14}{c}|}
+\hline
+$j$ & $w_j$ & $v_j$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 \\
+\hline
+0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 & 0 \\
+1 & 6 & 8 & 0 & 0 & 0 & 0 & 0 & 0 & 8 & 8 & 8 & 8 & 8 & 8 & 16 & 16 \\
+2 & 3 & 3 & 0 & 0 & 0 & 3 & 3 & 3 & 8 & 8 & 8 & 11 & 11 & 11 & 16 & 16 \\
+3 & 6 & 9 & 0 & 0 & 0 & 3 & 3 & 3 & 9 & 9 & 9 & 12 & 12 & 12 & 18 & 18 \\
+4 & 5 & 10 & 0 & 0 & 0 & 3 & 3 & 10 & 10 & 10 & 13 & 13 & 20 & 20 & 20 & \cellcolor{pastelred}23 \\
+\hline
+\end{tabular}
+\end{center}
+
+We can see by looking at the highlighted cell that the maximum value the knapsack can hold is 23.
+
+\qpart Did your solutions for (a) and (b) differ? If so, in what way did the solutions differ, 
+and why? (\textbf{1p})
+
+Yes, the solutions for (a) and (b) differ. 
+
+In (a), we restricted the selection of each item to at most one (i.e., \( x_i \in \{ 0, 1 \} \)), which led to a maximum knapsack value of 19, since after we took the item of value 10, and 9, even though we had 2 capacity left, there was nothing left we could do. In (b), we allowed multiple copies of each item (i.e., \( x_i \in \mathbb{Z}_+ \)), which increased the maximum knapsack value to 23 since we could than take the item of value 10 twice, allowing for a capacity of 3 left, which then let us take the item of value 3. This difference arises because in (b), the dynamic programming approach considers adding multiple instances of each item, which enables more possibilities/combinations of maximizing the knapsack.
+
+\end{document}

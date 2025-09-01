@@ -1,0 +1,20 @@
+Solution pool: 2 solutions saved.
+
+MIP - Integer optimal solution:  Objective =  1.8510000000e+06
+Solution time =    0.01 sec.  Iterations = 12  Nodes = 0
+Deterministic time = 0.21 ticks  (18.58 ticks/sec)
+
+CPLEX> Incumbent solution
+Variable Name           Solution Value
+T4                            1.000000
+U2                           17.000000
+d2                            1.000000
+All other variables in the range 1-12 are 0.
+CPLEX> Incumbent solution
+Constraint Name            Slack Value
+slack c1                   2000.000000
+slack c4                      5.000000
+slack c7                     22.000000
+slack c9                     22.000000
+slack c10                    21.000000
+All other slacks in the range 1-10 are 0.

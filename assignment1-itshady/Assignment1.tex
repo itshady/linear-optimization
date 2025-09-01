@@ -1,0 +1,490 @@
+\documentclass[a4]{article}
+\usepackage{LJMU-API}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{fancyvrb}
+\usepackage{graphicx}
+\input{LJMU-API-header}
+
+% Change these to match your name!
+\myname{Hady Ibrahim}
+\macid{ibrahh14}
+\coursename{SE 3O03}
+\assignment{Assignment 1}
+\date{\today}
+
+%Place all your answers below the questions inside the \begin{document} and \end{document}.
+
+\begin{document}
+
+\begin{center}
+\section*{3O03 Assignment 1}
+\textbf{Due date:} October 9th, 2024, 11:59pm, via GitHub Classroom
+
+\textbf{Student Name}: \name
+
+\textbf{MacID:} \pid @mcmaster.ca
+
+\textbf{Date:} \today
+
+\end{center}
+
+
+Please read these instructions carefully:
+
+\begin{enumerate}
+\item To work on and submit this assignment, use GitHub Classroom by accepting the assignment repository
+here: \url{https://classroom.github.com/a/Pn5-hf5Q}. For Assignment 1, you will have to select your
+MacID from the list to link it to your GitHub account. If you do not see it in the list of MacIDs, please 
+contact your TA Chris Schankula. Please ensure you select the correct MacID to receive credit for your
+assignment. Purposely selecting an incorrect MacID constitutes academic dishonesty.
+\item \textbf{Commit and push your work regularly}, as you work on your
+solutions. Ensure you commit both the Assignment1.tex and PDF versions of the files.
+\item Ensure you commit and push your final work to GitHub classroom before the deadline. We will 
+mark the newest push before the deadline.
+\item Some example \LaTeX~code is posted in the course Avenue page to help you when writing
+your solutions.
+\item \textbf{Explain and justify all your answers carefully} \textemdash~many of the marks you earn 
+will be for your explanations.
+\item If you use external sources, \textbf{be sure to cite all sources properly}. This includes citing any help
+you received from other students and including full chat transcripts, for 
+any AI-assisted help you received. Failing to do so constitutes academic dishonesty.
+\end{enumerate}
+
+\subsection*{Academic Integrity Statement}
+
+\textbf{Please read and then fill in the following academic integrity statement. By filling in your name, 
+you agree to the following academic integrity statement for this assignment:}
+
+I, [full name], declare that this is my own work. Where I have used sources external to the course,
+I have properly cited them; where received help from other people, I have 
+declared the nature of the help in each case; and where I have used an AI, I have attached a transcript 
+of the chat session.
+
+\subsection*{Questions}
+
+\pagebreak
+\question (\textbf{7p}) A common problem in Machine Learning is to find a plane that separates two sets of points. 
+Consider the following 2D \text{plane separation} problem:
+
+Researchers studying the behaviours of 
+primates have devised an experiment where they will place monkeys at certain
+points, and bananas at others to observe their behaviour. In order for the experiment to be reproducible, 
+they will represent the monkey pen as a two-dimensional plane, with exact
+Cartesian coordinates for each of the elements of the study (monkeys and bananas). As part find the 
+experiment, they need to find the equation of a linear barrier to be built
+to \textit{strictly} separate the monkeys from the bananas. That is, no banana or monkey can reside
+on the barrier. Let $B$ represent the positions of the bananas and let $M$ represent the positions of 
+the monkeys:
+
+\begin{equation*}
+\begin{aligned}
+B &= \{ (4,5),(-3,4),(-3,-1),(0,2),(5,3) \}\\
+M &= \{ (1,0.5),(2,0),(5,2),(-2.5,-1) \}
+\end{aligned}
+\end{equation*}
+
+\qpart Plot the monkeys and bananas as points on a two-dimensional plane using Desmos graphing 
+calculator (\url{https://www.desmos.com/calculator}). Use different colours and symbols to differentiate
+the two sets. Include in your screenshot the legend at the left-hand side of the screen. (\textbf{2p})
+
+% Replace this figure with the correct one!
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width = \textwidth]{1a.png}
+  \caption{Plot for points of monkeys and bananas on a cartesian plane.}\label{Fig:Q1a}
+\end{figure}
+
+\qpart Write an equation with variables and coefficients to represent your
+line. Explain how you came up with your equation. How many variables did you use? Which parts
+of your equation are the variables? Explain your reasoning. (\textbf{2p})
+
+% Insert your equation here
+
+$ ax+by=c $
+
+$ \text{Rearranged we get: } y=\frac{c}{b}-\frac{a}{b}x $
+
+There are 2 variables in this, x and y. Looking at the barrier, the variable x corresponds to the x component of the barrier and the y variable corresponds to the y component of the barrier. Notably, they are a ratio of each other (if you double x and y, you get the same result). The coefficients a and b are used to calculate the slope of a line by doing $ -\frac{a}{b}$ as seen by the rearranged equation. The constant c shifts the line so that it no longer passes through the origin and corresponds to the y-intercept on a cartesian plane when shown as $ \frac{c}{b}$, seen by the rearranged equation. This equation was chosen because it fully describes the characteristics of a linear equation in a 2D space. It is standard form and can be extended to x dimensions.
+
+
+\qpart Using a method of your choice, determine the values of the variables in your equation in part (b) 
+that strictly separates the two sets of points and explain how you found the solution. (\textbf{2p}) Draw 
+the line on your graph to show that your plane strictly separates the points and include a new
+screenshot here. (\textbf{1p})
+
+% Include the final equation here
+
+$-0.5x+y=0.4$
+
+$ \text{Or rearranged we get: } y=0.4 + 0.5x $
+
+I found the values for the coefficients a, b, and c through the graphical method. By plotting it on Desmos and changing the values with the sliders, I could find a line that visually cuts through the two sets of data points. It is important to note that I could multiple all the coefficients by any scalar value and we would still get a valid line, meaning there are infinite solutions to the coefficients from our equation in b).
+
+
+% Include the graph here
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width = \textwidth]{1c.png}
+  \caption{Plot with monkeys and bananas and the separating line on a cartesian plane.}\label{Fig:Q1c}
+\end{figure}
+
+\pagebreak
+\question (\textbf{10p}) Now consider the problem of \textit{strictly} separating two sets of 
+higher-dimensional points in 5-dimensional space, by
+finding a hyperplane $\alpha^{T} = \beta$ (i.e. $\alpha_1x_1 + \alpha_2x_2 + \alpha_3x_3 + \alpha_4x_4 + \alpha_5x_5 = \beta$, with $\alpha\neq (0, 0, 0, 0, 0)$) that \textit{strictly} separates the two sets of points $S_1$ and $S_2$ (no point from $S_1$ or $S_2$ may lie on the plane):
+\begin{center}
+\begin{equation*}
+\begin{aligned}
+S_1 &= \{ (1, 2, 1, -1, -4), (3, 1, -3, 0, -3), (2, -1, -\sqrt{2}, 1, 2), (7, -2, -2, -2, -6) \} \\
+S_2 &= \{ (1, -2, 3, \sqrt{2}, 3), (-2, \pi, 2, 0, 4), (4, 1, 2, -\pi, 7), (1, 1, 1, 1, 2) \}
+\end{aligned}
+\end{equation*}
+\end{center}
+
+\qpart Formulate this problem as a linear optimization (LO) problem (recall that, in LO, constraints of the form $<$ and $>$ are not allowed). Include the typeset LO problem here. As always, be sure to define and justify your choice of variables. (\textbf{4p})
+
+Similar to question 1, we can define the hyperplane as:
+
+$\alpha_1 x_1 + \alpha_2 x_2 + \alpha_3 x_3 + \alpha_4 x_4 + \alpha_5 x_5 = \beta$
+
+$\alpha = (\alpha_1, \alpha_2, \alpha_3, \alpha_4, \alpha_5) \neq (0, 0, 0, 0, 0)$
+
+The $\alpha$ vector describing the hyperplane cannot have all 0 coefficients since that means it doesn't exist, which then can't split the 2 sets of points.
+
+Below, you'll see that we maximize a stricly positive constant $>0$, $\epsilon$. This maximize number constant doesn't actually matter what we pick since we are just picking a constant so that we don't have to worry about boundedness. Boundedness is checking whether or not the objective function exists in the set of feasible solutions and if there is a bounded region where it exists. In this case, all we care about is feasibility to see that there does exist a hyperplane with the constraints that say it must split the two sets of points, hence setting the objective function to a constant to ensure boundedness.
+
+In the following, $\epsilon$ exists to represent the margin of separation between the two sets of points and the hyperplane. This is so that we don't have to use $>$ and $<$ but can still ensure that the sets of points do NOT lie on the hyperplane. This is also why $\epsilon$ is strictly $>0$.
+
+Now all we have to do is ensure all points in set 1 are "above" the hyperplane + the margin of separation, and ensure all points in set 2 are "below" the hyperplane - the margin of separation. You'll see in the below equations that $\beta$ was moved to the left side of the equation, which is why its subtracted.
+
+Also note, we add a constraint to make sure the magnitude of the hyperplane is not 0 to ensure we don't get $(0,0,0,0,0)$ as our $\alpha$.
+
+$\text{Maximize } \epsilon$
+
+\begin{align*}
+\alpha_1 (1) + \alpha_2 (2) + \alpha_3 (1) + \alpha_4 (-1) + \alpha_5 (-4) - \beta &\geq \epsilon \\
+\alpha_1 (3) + \alpha_2 (1) + \alpha_3 (-3) + \alpha_4 (0) + \alpha_5 (-3) - \beta &\geq \epsilon \\
+\alpha_1 (2) + \alpha_2 (-1) + \alpha_3 (-\sqrt{2}) + \alpha_4 (1) + \alpha_5 (2) - \beta &\geq \epsilon \\
+\alpha_1 (7) + \alpha_2 (-2) + \alpha_3 (-2) + \alpha_4 (-2) + \alpha_5 (-6) - \beta &\geq \epsilon \\ \\
+\alpha_1 (1) + \alpha_2 (-2) + \alpha_3 (3) + \alpha_4 (\sqrt{2}) + \alpha_5 (3) - \beta&\leq - \epsilon \\
+\alpha_1 (-2) + \alpha_2 (\pi) + \alpha_3 (2) + \alpha_4 (0) + \alpha_5 (4) - \beta &\leq - \epsilon \\
+\alpha_1 (4) + \alpha_2 (1) + \alpha_3 (2) + \alpha_4 (-\pi) + \alpha_5 (7) - \beta &\leq - \epsilon \\
+\alpha_1 (1) + \alpha_2 (1) + \alpha_3 (1) + \alpha_4 (1) + \alpha_5 (2) - \beta &\leq - \epsilon
+\end{align*}
+
+\begin{align*}
+\|\alpha\| > 0, \epsilon > 0
+\end{align*}
+
+or more concisely,
+
+\begin{center}
+$\forall x_{i} \in S_1, \quad \alpha^T x_{i} \geq \beta + \epsilon$ \\
+$\forall x_{i} \in S_2, \quad \alpha^T x_{i} \leq \beta - \epsilon$ \\
+$\|\alpha\| = 1 , \epsilon > 0$
+\end{center}
+
+
+\qpart Write a CPLEX LP program \texttt{Q2.txt} to implement your optimization problem above. 
+Include the code below. Be sure to add comments to the code, explaining the different pieces of the 
+problem. For $\pi$ you may use $3.141593$ and for $\sqrt{2}$ you may use $1.414214$.
+(\textbf{3p})
+
+\verbatiminput{Q2.txt}
+
+\qpart Using \url{https://neos-server.org/neos/solvers/lp:CPLEX/LP.html}, solve the problem by 
+uploading the \texttt{Q2.txt} LP File and \texttt{Display.txt} Display File. Include the output here (please 
+only include the last 2 or so ``paragraphs'' of output - see Avenue \LaTeX~examples for an example of 
+how much to include). Is the problem feasible? If so, give a solution for $
+\alpha_1\ldots\alpha_n$ and $\beta$ and show that it satisfies your constraints. If not, explain why, and 
+what this means in terms of the original problem.
+(\textbf{3p}) 
+
+\begin{Verbatim}
+  Dual simplex - Optimal:  Objective =  1.0000000000e+00
+  Solution time =    0.00 sec.  Iterations = 3 (0)
+  Deterministic time = 0.02 ticks  (17.63 ticks/sec)
+  
+  CPLEX> Variable Name           Solution Value
+  a1                            2.000000
+  a5                           -1.500000
+  All other variables in the range 1-6 are 0.
+  CPLEX> Constraint Name              Slack Value
+  slack constraint1a             -7.000000
+  slack constraint2a             -9.500000
+  slack constraint4a            -22.000000
+  slack constraint1b              1.500000
+  slack constraint2b              9.000000
+  slack constraint3b              1.500000
+  All other slacks in the range 1-8 are 0.  
+\end{Verbatim}
+
+We can see that the solution is $\alpha_1=2$ and $\alpha_5=-1.5$. The rest of the variables are 0: $\alpha_2=\alpha_3=\alpha_4=\beta=0$. We know that the problem is feasible since the CPLEX solver solved it and gave us a solution. We can double check this by plugging it back into our equations and seeing that all constraints hold.
+
+% Put the solution here and show that it satisfies the constraints.
+
+\begin{align*}
+  2 (1) - 1.5 (-4) = 8.0 &\geq 1 \\
+  2 (3) - 1.5 (-3) = 10.5 &\geq 1 \\
+  2 (2) - 1.5 (2) = 1.0 &\geq 1 \\
+  2 (7) - 1.5 (-6) = 23.0 &\geq 1 \\ \\
+  2 (1) - 1.5 (3) = -2.5 &\leq - 1 \\
+  2 (-2) - 1.5 (4) = -10.0 &\leq - 1 \\
+  2 (4) - 1.5 (7) = -2.5 &\leq - 1 \\
+  2 (1) - 1.5 (2) = -1.0 &\leq - 1
+\end{align*}
+
+\begin{align*}
+\|\alpha\| = \sqrt{2^2 + (-1.5)^2} = 2.5 > 0, \epsilon = 1 > 0
+\end{align*}
+
+\pagebreak
+\question (\textbf{10p}) Salads `R' Us restaurant is opening a new restaurant in Hamilton and want to 
+use LO to do a
+feasibility study of their business model. They will have 3 different combos. They would like to 
+calculate how much profit they can
+make selling different combos. When they open, they will have an inventory of 500 lettuce leaves, 180 tomatoes, 1400 croutons, 30 litres of salad dressing, and 200 cans of pop. To satisfy customer demand, at least 50\% of all salads sold must be regular salads. The required ingredients for each combo and their resulting profit are summarized in Table~\ref{Tab:Q3}.
+
+\begin{table}[h!]
+  \centering
+  \caption{Salads `R' Us Combos for Q3}\label{Tab:Q3}
+  \begin{tabular}{lcccccc}
+    \toprule
+    Salad Combo & Lettuce Leaves & Tomatoes & Croutons & Dressing (mL) & Cans of pop & Profit \\
+    \midrule
+    Regular & 3 & 1 & 20 & 300 & 1 & \$3 \\
+    Deluxe & 6 & 3 & 30 & 500 & 2 & \$5 \\
+    Ultra Deluxe & 9 & 5 & 50 & 800 & 3 & \$9 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\qpart Formulate the problem of deciding how many of each type of salad to make, in order to  
+generate the most profit, as an \textit{integer linear optimization} (ILO) problem. (\textbf{4p})
+
+Let x be the \# of regular salad combos sold \\
+Let y be the \# of deluxe salad combos sold \\
+Let z be the \# of ultra deluxe salad combos sold \\
+
+Objective function:
+\begin{center}
+    \[
+    \max \ 3x + 5y + 9z \ (= m)
+    \]
+\end{center}
+
+Constraints:
+\begin{center}
+\begin{align*}
+3x + 6y + 9z &\leq 500 \quad \text{(Lettuce Leaves)} \\
+x + 3y + 5z &\leq 180 \quad \text{(Tomatoes)} \\
+20x + 30y + 50z &\leq 1400 \quad \text{(Croutons)} \\
+300x + 500y + 800z &\leq 30000 \quad \text{(mLs of Dressing)} \\
+x + 2y + 3z &\leq 200 \quad \text{(Cans of Pop)} \\
+-x + y + z &\leq 0 \quad \text{(Customer Demand)} \\
+x, y, z &\geq 0 \quad \text{(Non-negative)} \\
+x, y, z &\in \mathbb{Z}
+\end{align*}
+\end{center}
+
+\qpart Set up the ILO problem using Microsoft Excel. Include a screenshot of your Excel sheet, and explain how you set it up. (\textbf{2p})
+
+I setup the excel by listing the objective function and then the constraints under it, all adhering to the right variable columns. I also added the $\leq$ signs for clarity, but it was not necessary to solve the problem. I explain in c) how I solved the LO problem using the Solver Add-in, which I did following tutorial 2.
+
+To see how a constraint matches to the excel, we can look at the first constraint which was $3x + 6y + 9z \leq 500$. We can see this maps 1:1 with line 4 in the excel. I repeated this for all constraints.
+
+I used SUMPRODUCT in column 5 to sum all the constraints, compared to the final variable values. Also used SUMPRODUCT for m to be for the objective function.
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width = \textwidth]{3b.png}
+  \caption{Excel sheet with LO problem setup.}\label{Fig:b}
+\end{figure}
+
+\qpart Solve the problem using Microsoft Excel, and include the solution here. How much profit did you
+make? (\textbf{1p})
+
+\begin{figure}[h]
+  \centering
+  \includegraphics[width = \textwidth]{3c.png}
+  \caption{Excel sheet with LO problem setup and solution.}\label{Fig:Q3c}
+\end{figure}
+
+I used SUMPRODUCT in the row to the left of the $\leq$ signs to sum the constraints up. I also did that in the cell under m with the objective function. Using the Excel Solver Add-in, it used Simplex to solve for the optimal solution. The profit made was \$240 and included 20 regular salads and 20 ultra deluxe salads.
+ 
+
+\qpart Based on your solution in (c), what ingredient(s) is/are the limiting factor(s) in terms of profit? Which ones did we have leftovers of, and how much? Explain and justify your answer. (\textbf{3p})
+
+Based on my solution in c), we can see that croutons was the only ingredient fully used up, which implies, it was the limiting factor. If we had any more croutons, we could make another salad and continuously increase profit. We still had 360 lettuce leaves, 60 tomatoes, 8000 mL (or 8 L) of dressing, and 120 cans of pop. When I increase the number of croutons, I found that salad dressing would be the next limiting factor.
+
+\pagebreak
+\question (\textbf{10p}) A factory produces two products, $x_1$ and $x_2$, using three machines, called A, B, and C. Each kilogram of $x_1$ requires 33 minutes of 
+processing time on machine A, 50 minutes on machine B, and 70 minutes on machine C. 
+Each kilogram of $x_2$ requires 45 minutes on machine A, 35 minutes on machine B, and 30 minutes
+on machine C. This week, the factory has access to 45 hours of processing time on machine A,
+40 hours on machine B, and 42 hours on machine C. Customer demand requires the production for 
+each product ($x_1$ and $x_2$) to be at most 60\% of the total production. The goal is to maximize production of the sum of the products.
+
+\qpart Write this problem as a linear optimization (LO) problem. (\textbf{4p})
+
+% Typeset LO here.
+
+Let x be the kgs of product 1 \\
+Let y be the kgs of product 2 \\ \\
+Time in minutes on machine A: 45*60 = 2700 mins \\
+Time in minutes on machine B: 40*60 = 2400 mins \\
+Time in minutes on machine C: 42*60 = 2520 mins \\
+
+Objective function:
+\begin{center}
+    \[
+    \max \ x + y \ (= z)
+    \]
+\end{center}
+
+Constraints:
+\begin{center}
+\begin{align*}
+33x + 45y &\leq 2700 \quad \text{(Mins using machine A)} \\
+50x + 35y &\leq 2400 \quad \text{(Mins using machine B)} \\
+70x + 30y &\leq 2520 \quad \text{(Mins using machine C)} \\
+2x - 3y &\leq 0 \quad \text{(Production Demand)} \\
+-3x + 2y &\leq 0 \quad \text{(Production Demand)} \\
+x, y &\geq 0 \quad \text{(Non-negative)} \\
+x, y &\in \mathbb{Z}
+\end{align*}
+\end{center}
+
+\qpart (\textbf{4p}) Using Desmos, graph the problem and use the graph to find the optimal solution. In particular:
+
+\begin{itemize} 
+\item Graph the constraints of the ILO problem from (a), using shaded regions to represent the 
+infeasible points and leaving the feasible points blank. Set each constraint to opacity 0.2 in the 
+gear menu in Desmos. Zoom the graph to a level appropriate
+to see the feasible region clearly as well as some of the infeasible region. Include the legend
+on the left-hand side in your screenshot. (\textbf{2p})
+
+\item Graph a line showing the perpendicular to the objective function, and place it 
+intersecting the optimal point. Also graph the optimal point. (\textbf{1p})
+
+\item Explain how you found the optimal point, and include the $(x,y)$ value you found, with 3
+decimal places. (\textbf{1p})
+\end{itemize}
+
+% Place the graph here
+\begin{figure}[h]
+  \centering
+  \includegraphics[width = \textwidth]{4b.png}
+  \caption{Desmos graphing of LO problem with constraints and objective gradient.}\label{Fig:Q4a}
+\end{figure}
+
+% Explain the graph here, and include the optimal point you found.
+
+I determined the optimal point by plotting the gradient vector and adjusting the z-value of my objective function along the gradient direction until continuing any further would cause the line to exit the feasible region. This resulted in a max z-value of 54.783, which corresponds to x and y coordinates of (21.913, 32.870). At this point, the line intersected the boundaries of the infeasible region. We also know that the optimal point would be at the intersection of constraints, which it is. Therefore, the maximum production is achieved when 21.913 kg of product 1 and 32.870 kg of product 2 are produced, totaling 54.783 kg.
+
+\qpart Based on your solution from (b), which machine is the limiting factor in terms of production? Justify your answer, and explain why you think that's the case. (\textbf{2p})
+
+% Give your explanation here.
+
+Based on solution from b), machine C is clearly the limiting factor since it is the only machine constraint that intersects with the objective function. Trying to increase z any more will cause us to cross the machine C constraint line and enter infeasible points. This means that we used up all the available time on machine C and if we had more time to use machine C, we could improve the total yield.
+
+\pagebreak
+\question (\textbf{10p}) Salads `R' Us Farm is an 1100-acre farm, specializing in growing the products it 
+sells at its popular chain of restaurants. They want to decide how much land to devote to each crop's 
+production to maximize profit. The planting
+cost per acre is \$450, \$550, and \$375 for lettuce, tomatoes, and wheat (used to make croutons), 
+respectively. The yield (tons
+produced per acre) for these crops is 4, 3, and 6 tons respectively. To 
+meet customer demand, the Salads `R' Us Restaurant requires 500 tons of lettuce, 900 tons of
+tomatoes, and 120 tons of wheat. After meeting this demand, if the farm has any leftover product, it can sell them to other businesses
+to make a profit per ton of \$300, \$900, and \$200 for the lettuce, tomatoes, and wheat, respectively. 
+All of these products can be produced on the farm and/or bought wholesale
+from other farms at a price per ton of \$400, \$1100, and \$300, for lettuce, tomatoes, and wheat 
+respectively.
+
+\qsubpart Formulate the problem as a \textit{linear optimization} (LO) problem. (\textbf{6p})
+
+Let $L_a$ be the \# of acres used for growing lettuce \\
+Let $T_a$ be the \# of acres used for growing tomatoes \\
+Let $W_a$ be the \# of acres used for growing wheat \\ \\
+Let $L_b$ be the \# of tons of lettuce bought wholesale \\
+Let $T_b$ be the \# of tons of tomatoes bought wholesale \\
+Let $W_b$ be the \# of tons of wheat bought wholesale \\ \\
+Let $L_s$ be the \# of tons of lettuce sold \\
+Let $T_s$ be the \# of tons of tomatoes sold \\
+Let $W_s$ be the \# of tons of wheat sold \\
+
+Objective function:
+\begin{center}
+    \[
+    \max \ -450L_a -550T_a -375W_a -400L_b -1100T_b -300W_b + 300L_s + 900T_s + 200W_s \ (= z)
+    \]
+\end{center}
+
+Constraints:
+\begin{center}
+\begin{align*}
+% 4L_a + L_b &\geq 500 \quad \text{(Restaurant Demand Lettuce)} \\
+% 3T_a + T_b &\geq 900 \quad \text{(Restaurant Demand Tomatoes)} \\
+% 6W_a + W_b &\geq 120 \quad \text{(Restaurant Demand Wheat)} \\
+L_a + T_a + W_a &\leq 1100 \quad \text{(Total Acres)} \\
+4L_a + L_b - L_s &\geq 500 \quad \text{(Surplus for Lettuce)} \\
+3T_a + T_b - T_s &\geq 900 \quad \text{(Surplus for Tomatoes)} \\
+6W_a + W_b - W_s &\geq 120 \quad \text{(Surplus for Wheat)} \\
+L_a, L_b, L_s, T_a, T_b, T_s, W_a, W_b, W_s &\geq 0 \quad \text{(Non-negative)} \\
+\end{align*}
+\end{center}
+
+
+\qsubpart Transform the (LO) from (a) into \textit{standard form} $\{ \text{max }c^Tx, Ax=b, x \geq 0 \}$. (\textbf{4p})
+
+\setcounter{MaxMatrixCols}{20}
+
+$ 
+x=
+\begin{bmatrix}
+L_a \\
+T_a \\
+W_a \\
+L_b \\
+T_b \\
+W_b \\
+L_s \\
+T_s \\
+W_s \\
+s_1 \\
+s_2 \\
+s_3 \\
+s_4 \\
+\end{bmatrix}
+A=
+\begin{bmatrix}
+1 & 1 & 1 & 0 & 0 & 0 & 0 & 0 & 0 & 1 & 0 & 0 & 0 \\
+4 & 0 & 0 & 1 & 0 & 0 & -1 & 0 & 0 & 0 & -1 & 0 & 0 \\
+0 & 3 & 0 & 0 & 1 & 0 & 0 & -1 & 0 & 0 & 0 & -1 & 0 \\
+0 & 0 & 6 & 0 & 0 & 1 & 0 & 0 & -1 & 0 & 0 & 0 & -1 \\
+\end{bmatrix}
+b=
+\begin{bmatrix}
+1100 \\
+500 \\
+900 \\
+120 \\
+\end{bmatrix}
+$
+\begin{center}
+$
+c^T=
+\begin{bmatrix}
+-450 & -550 & -375 & -400 & -1100 & -300 & 300 & 900 & 200 & 0 & 0 & 0 & 0 \\
+\end{bmatrix}
+$
+\end{center}
+
+
+
+\end{document}

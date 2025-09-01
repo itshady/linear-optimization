@@ -1,0 +1,20 @@
+\* Maximize profits from trucks while considering their costs and constraints *\
+
+Maximize
+ obj: 30000 T1 + 20000 T2 + 40000 T3 + 50000 T4
+    + 18000 T1 + 27000 T2 + 27000 T3 + 36000 T4
+    + 52000 T1 + 39000 T2 + 58500 T3 + 65000 T4
+
+Subject To
+ c1: 20000 T1 + 14000 T2 + 23000 T3 + 26000 T4 <= 300000
+
+Bounds
+ T1 >= 0
+ T2 >= 0
+ T3 >= 0
+ T4 >= 0
+
+General
+ T1 T2 T3 T4
+
+End

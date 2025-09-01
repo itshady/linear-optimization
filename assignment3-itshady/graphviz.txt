@@ -1,0 +1,34 @@
+https://dreampuf.github.io/GraphvizOnline/
+
+digraph TravelCosts {
+    "Hamilton, ON" -> "Niagara Falls, NY" [label="1"];
+    "Hamilton, ON" -> "Ottawa, ON" [label="7"];
+    "Niagara Falls, NY" -> "Ottawa, ON" [label="4"];
+    "Niagara Falls, NY" -> "Newport, VT" [label="1"];
+    "Ottawa, ON" -> "Niagara Falls, NY" [label="5"];
+    "Ottawa, ON" -> "Newport, VT" [label="2"];
+    "Ottawa, ON" -> "Québec City, QC" [label="4"];
+    "Newport, VT" -> "Québec City, QC" [label="1"];
+    "Newport, VT" -> "Ottawa, ON" [label="2"];
+}
+
+digraph Constraints {
+    rankdir=LR; // Left-to-right layout
+
+    // Nodes represent variables
+    x1 [label="x1"];
+    x2 [label="x2"];
+    x3 [label="x3"];
+    x4 [label="x4"];
+    x5 [label="x5"];
+
+    // Directed edges with weights
+    x2 -> x1 [label="4"];
+    x3 -> x2 [label="-7"];
+    x4 -> x3 [label="2"];
+    x1 -> x4 [label="5"];
+    x5 -> x4 [label="2"];
+    x1 -> x5 [label="-2"];
+    x2 -> x5 [label="2"];
+    x3 -> x5 [label="3"];
+}
